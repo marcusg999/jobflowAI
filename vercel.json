@@ -1,0 +1,23 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/scrape",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/digest",
+      "schedule": "0 8 * * *"
+    }
+  ],
+  "functions": {
+    "app/api/applications/[packageId]/generate/route.ts": {
+      "maxDuration": 300
+    },
+    "app/api/jobs/scrape/route.ts": {
+      "maxDuration": 120
+    },
+    "app/api/cron/scrape/route.ts": {
+      "maxDuration": 300
+    }
+  }
+}
